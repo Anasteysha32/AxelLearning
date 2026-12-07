@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аксель – Цифровая грамотность</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/axel.png">
+</head>
+
+<body class="bg-light-custom">
+
+  <!-- ЭКРАН ПРИВЕТСТВИЯ -->
+  <div id="welcomeScreen"
+    class="container text-center py-5 min-vh-100 d-flex flex-column justify-content-center align-items-center">
+    <img src="assets/axel.gif" alt="Осьминожка Аксель" class="axel-img mb-4"
+      onerror="this.src='https://via.placeholder.com/180x180?text=Аксель'">
+    <h1 class="mb-3 fw-bold" style="color: var(--deep-teal);">Привет, меня зовут Аксель! </h1>
+    <p class="lead text-muted">Помоги мне понять что такое цифровая грамотность.</p>
+    <button class="btn btn-primary btn-lg mt-3 px-5 rounded-pill shadow" onclick="showRegistration()">Начать</button>
+  </div>
+
+  <!-- ЭКРАН РЕГИСТРАЦИИ -->
+  <div id="registrationScreen" class="container py-5 d-none min-vh-100 d-flex flex-column justify-content-center"
+    style="max-width: 500px;">
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body p-5 position-relative">
+
+        <!-- Кнопка "Назад" -->
+        <button type="button" class="btn btn-link text-muted text-decoration-none p-0 mb-3 d-flex align-items-center"
+          onclick="goBackToWelcome()">
+          <i class="bi bi-arrow-left me-2"></i> Назад
+        </button>
+
+        <h2 class="text-center mb-4 fw-bold" style="color: var(--deep-teal);">Кажется, мы ещё не знакомы – давай
+          исправим это!</h2>
+        <form id="regForm">
+          <div class="mb-3">
+            <label for="fullName" class="form-label text-muted">ФИО:</label>
+            <input type="text" class="form-control form-control-lg bg-light" id="fullName" required
+              placeholder="Иванов Иван Иванович">
+          </div>
+          <div class="mb-4">
+            <label for="group" class="form-label text-muted">Группа:</label>
+            <input type="text" class="form-control form-control-lg bg-light" id="group" required placeholder="ИС-21">
+          </div>
+          <button type="submit" class="btn btn-danger w-100 btn-lg rounded-pill">Продолжить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ГЛАВНЫЙ ЭКРАН (Личный кабинет) -->
+  <div id="mainScreen" class="d-none">
+
+    <!-- Шапка (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-custom py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center fw-bold" href="#" style="color: var(--light-yellow);">
+          <!-- Прозрачный контейнер для логотипа -->
+          <div class="d-flex align-items-center justify-content-center me-2 overflow-hidden"
+            style="width: 38px; height: 38px;">
+            <img src="assets/axel.png" alt="Логотип" style="width: 100%; height: 100%; object-fit: contain;">
+          </div>
+          Учимся с Акселем
+        </a>
+
+        <div class="d-flex align-items-center ms-auto text-white">
+          <div class="text-end me-3 d-none d-md-block">
+            <div class="fw-bold" id="navUserName">Иванов Иван</div>
+            <div class="small" style="color: var(--light-yellow); opacity: 0.8;">Студент, <span
+                id="navGroup">ИС-21</span></div>
+          </div>
+
+          <!-- ОДНА аватарка с рандомной иконкой -->
+          <div id="userAvatar"
+            class="bg-danger rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm"
+            style="width: 40px; height: 40px;">
+            <i class="bi bi-person text-white" style="font-size: 1.2rem;"></i>
+          </div>
+
+          <button class="btn btn-outline-light btn-sm rounded-pill" onclick="resetProgress()">Выйти</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-5">
+
+      <!-- Блок приветствия (Темная карточка) -->
+      <div class="card bg-dark-custom text-white border-0 rounded-4 shadow-sm mb-4">
+        <div class="card-body p-5 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center">
+          <div class="d-flex align-items-start">
+            <!-- Аватарка Акселя в блоке -->
+            <div class="me-3 d-none d-sm-block">
+              <img src="assets/axel.png" alt="Аксель" style="width: 50px; height: 50px; object-fit: contain;"
+                onerror="this.src='https://via.placeholder.com/50?text=🐙'">
+            </div>
+            <div>
+              <div class="p-3 mb-3 rounded-3"
+                style="background-color: rgba(255,255,255,0.1); border-left: 4px solid var(--peach);">
+                <p class="mb-0 fst-italic text-light">"Привет, <span id="welcomeName" class="fw-bold">Иван</span>! До
+                  сертификата осталось <span id="remainingLectures" class="fw-bold"
+                    style="color: var(--light-yellow);">5</span> лекций. Я в тебя верю!"</p>
+              </div>
+              <p class="text-warning mb-0 fw-bold text-uppercase small tracking-wide">
+                <i class="bi bi-stars me-1"></i> Твой наставник
+              </p>
+            </div>
+          </div>
+
+          <!-- Мини-статистика -->
+          <div class="d-flex gap-3 mt-4 mt-lg-0 ms-lg-4">
+            <div class="stat-box text-center">
+              <h3 class="mb-0 fw-bold" id="statProgress" style="color: var(--peach);">0%</h3>
+              <small class="text-light opacity-75" style="font-size: 0.75rem;">ПРОГРЕСС</small>
+            </div>
+            <div class="stat-box text-center">
+              <h3 class="mb-0 fw-bold" id="statPassed" style="color: var(--light-yellow);">0</h3>
+              <small class="text-light opacity-75" style="font-size: 0.75rem;">ПРОЙДЕНО</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок общего прогресса -->
+      <div class="card border-0 shadow-sm rounded-4 mb-5">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0" style="color: var(--deep-teal);">Общий прогресс по курсу</h5>
+            <h5 class="fw-bold mb-0" id="progressText" style="color: var(--rust-orange);">0%</h5>
+          </div>
+          <!-- Прогресс-бар теперь персиковый (Peach) -->
+          <div class="progress mb-4" style="height: 10px;">
+            <div id="progressBar" class="progress-bar bg-danger" style="width: 0%"></div>
+          </div>
+
+          <!-- Индикаторы лекций (1-5) -->
+          <div class="d-flex gap-2 justify-content-between">
+            <div class="progress-step" id="step-1">1</div>
+            <div class="progress-step" id="step-2">2</div>
+            <div class="progress-step" id="step-3">3</div>
+            <div class="progress-step" id="step-4">4</div>
+            <div class="progress-step" id="step-5">5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Заголовок и Горизонтальные карточки -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0" style="color: var(--deep-teal);">Назначенные лекции</h4>
+        <button id="certBtn" class="btn btn-warning rounded-pill d-none fw-bold"
+          onclick="location.href='certificate.html'">
+          <i class="bi bi-award me-1"></i> Получить сертификат
+        </button>
+      </div>
+
+      <!-- Контейнер с горизонтальной прокруткой -->
+      <div class="lectures-container" id="lecturesGrid">
+        <!-- Карточки будут генерироваться в JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

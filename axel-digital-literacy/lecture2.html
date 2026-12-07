@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аксель – Лекция 2: Программное обеспечение</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/axel.png">
+    <style>
+        /* Стили для страницы лекции (аналогичны первой) */
+        .lecture-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 6px solid var(--rust-orange);
+            line-height: 1.7;
+        }
+
+        .lecture-content h2 {
+            color: var(--deep-teal);
+            font-weight: 700;
+            margin-top: 2rem;
+            border-bottom: 2px solid var(--light-yellow);
+            padding-bottom: 0.5rem;
+        }
+
+        .lecture-content h3 {
+            color: var(--rust-orange);
+            font-weight: 600;
+            margin-top: 1.5rem;
+        }
+
+        .lecture-content h4 {
+            color: var(--steel-blue);
+            font-weight: 600;
+            margin-top: 1.2rem;
+        }
+
+        .table-custom {
+            width: 100%;
+            margin: 1.5rem 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-custom th {
+            background-color: var(--deep-teal);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .table-custom td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+        }
+
+        .table-custom tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-custom tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
+
+        .term-highlight {
+            background-color: var(--light-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background-color: #e7f1ff;
+            border-left: 4px solid var(--steel-blue);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        /* Стили для игр */
+        .mini-game-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--steel-blue);
+            transition: all 0.3s;
+        }
+
+        .mini-game-card.completed {
+            border-left-color: var(--sage-green);
+            background-color: #f0fdf4;
+        }
+
+        .game-option {
+            cursor: pointer;
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .game-option:hover {
+            border-color: var(--steel-blue);
+            background-color: #f8f9fa;
+        }
+
+        .game-option.correct {
+            border-color: var(--sage-green);
+            background-color: #d1e7dd;
+        }
+
+        .game-option.wrong {
+            border-color: var(--rust-orange);
+            background-color: #f8d7da;
+        }
+
+        /* Стили для Drag & Drop */
+        .draggable-item {
+            cursor: grab;
+            padding: 10px 15px;
+            background: var(--light-yellow);
+            border: 2px solid var(--rust-orange);
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .drop-zone {
+            flex: 1;
+            min-height: 120px;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            padding: 10px;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .drop-zone h6 {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .drop-zone.drag-over {
+            background: #e7f1ff;
+            border-color: var(--steel-blue);
+        }
+
+        /* Стили для Match */
+        .match-item {
+            cursor: pointer;
+            padding: 12px;
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .match-item.selected {
+            border-color: var(--rust-orange);
+            background: var(--light-yellow);
+        }
+
+        .match-item.matched {
+            border-color: var(--sage-green);
+            background: #d1e7dd;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Стили для игры "Найди ошибку" */
+        .bug-item {
+            padding: 10px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .bug-item:hover {
+            border-color: var(--steel-blue);
+        }
+
+        .bug-item.wrong {
+            border-color: var(--rust-orange);
+            background: #f8d7da;
+            animation: shake 0.5s;
+        }
+
+        .bug-item.right {
+            border-color: var(--sage-green);
+            background: #d1e7dd;
+        }
+
+        /* Модальное окно */
+        .victory-modal .modal-content {
+            border-radius: 20px;
+            border: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .victory-icon {
+            font-size: 4rem;
+            color: var(--rust-orange);
+            animation: bounceIn 1s;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light-custom">
+
+    <!-- Шапка -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-custom py-3 mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="#" style="color: var(--light-yellow);">
+          <!-- Прозрачный контейнер для логотипа -->
+          <div class="d-flex align-items-center justify-content-center me-2 overflow-hidden"
+            style="width: 38px; height: 38px;">
+            <img src="assets/axel.png" alt="Логотип" style="width: 100%; height: 100%; object-fit: contain;">
+          </div>
+          Учимся с Акселем
+        </a>
+            <div class="ms-auto">
+                <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill">
+                    <i class="bi bi-arrow-left me-1"></i> К списку лекций
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <div class="text-center mb-5">
+                    <span class="badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill">Лекция 2</span>
+                    <h1 class="fw-bold" style="color: var(--deep-teal);">Программное обеспечение</h1>
+                    <p class="text-muted">Виды ПО, мобильные платформы, ОС, драйверы и файловые системы</p>
+                </div>
+
+                <div class="lecture-content mb-5">
+                    <p class="lead">Если аппаратура – это «тело» компьютера, то программное обеспечение – его «душа» и
+                        «интеллект». Данная лекция охватывает классификацию ПО, особенности мобильных платформ,
+                        назначение системного ПО, а также вопросы установки программ и организации файловых систем.</p>
+
+                    <!-- Картинка 1: Вводная -->
+                    <div class="text-center my-4">
+                        <img src="assets/лекция2.1.webp"
+                            alt="Программный код на экране" class="img-fluid rounded-4 shadow-sm"
+                            style="width: 100%; height: 450px; object-fit: contain;">
+                        <p class="text-muted small mt-2">Программное обеспечение – «душа» компьютера.</p>
+                    </div>
+
+                    <!-- ЧАСТЬ 1 -->
+                    <h2>1. Виды программного обеспечения</h2>
+                    <p>По функциональному назначению ПО принято делить на три крупные категории.</p>
+
+                    <!-- ТАБЛИЦА 1: Категории ПО -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Категория ПО</th>
+                                    <th>Назначение</th>
+                                    <th>Примеры</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Системное</td>
+                                    <td>Управляет аппаратурой и создаёт среду для приложений</td>
+                                    <td>ОС, драйверы, утилиты</td>
+                                </tr>
+                                <tr>
+                                    <td>Инструментальное</td>
+                                    <td>Служит для создания и сопровождения программ</td>
+                                    <td>Компиляторы, IDE, отладчики</td>
+                                </tr>
+                                <tr>
+                                    <td>Прикладное</td>
+                                    <td>Решает задачи пользователя</td>
+                                    <td>Браузер, текстовый редактор, игра</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p><strong>Системное ПО (СПО)</strong> – совокупность программ, обеспечивающих управление
+                        компонентами компьютерной системы и создающих среду для выполнения прикладных программ.
+                        <strong>Инструментальное ПО</strong> – средства для проектирования, разработки и сопровождения
+                        программ. <strong>Прикладное ПО</strong> – комплекс программ для решения задач конкретной
+                        предметной области.
+                    </p>
+
+                    <!-- ЧАСТЬ 2 -->
+                    <h2>2. Особенности ПО мобильных устройств</h2>
+                    <p>Мобильные устройства имеют ряд архитектурных и программных особенностей, отличающих их от
+                        настольных компьютеров.</p>
+
+                    <!-- ТАБЛИЦА 2: Android vs iOS -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Критерий</th>
+                                    <th>Android</th>
+                                    <th>iOS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Разработчик</td>
+                                    <td>Google</td>
+                                    <td>Apple</td>
+                                </tr>
+                                <tr>
+                                    <td>Модель исходного кода</td>
+                                    <td>Открытая, на базе Linux</td>
+                                    <td>Закрытая экосистема</td>
+                                </tr>
+                                <tr>
+                                    <td>Разнообразие устройств</td>
+                                    <td>Очень высокое, возможна фрагментация</td>
+                                    <td>Ограниченный набор моделей</td>
+                                </tr>
+                                <tr>
+                                    <td>Установка приложений</td>
+                                    <td>Google Play, магазины производителей, sideloading</td>
+                                    <td>Преимущественно App Store</td>
+                                </tr>
+                                <tr>
+                                    <td>Контроль безопасности</td>
+                                    <td>Больше свободы, больше рисков</td>
+                                    <td>Более строгая централизованная проверка</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>Мобильные ОС оптимизированы для работы от аккумулятора: реализуются механизмы энергосбережения,
+                        фонового ограничения активности приложений, агрессивного управления памятью.</p>
+
+                    <!-- Картинка 2: Мобильные ОС -->
+                    <div class="row align-items-center my-4">
+                        <div class="col-md-6">
+                            <img src="assets/лекция2.2.jpg"
+                                alt="Смартфоны Android и iOS" class="img-fluid rounded-3 shadow-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted mb-0"><strong>Совет:</strong> Выбор между Android и iOS часто сводится
+                                к компромиссу между свободой (открытый код, sideloading) и безопасностью (закрытая
+                                экосистема Apple).</p>
+                        </div>
+                    </div>
+
+                    <!-- ЧАСТЬ 3 -->
+                    <h2>3. Параллельное программирование</h2>
+                    <p><span class="term-highlight">Параллельное программирование</span> – это подход, при котором
+                        вычисления организуются как одновременная работа нескольких взаимодействующих процессов или
+                        потоков.</p>
+                    <p>При параллельном выполнении нескольких процессов, обращающихся к общим данным, возникают
+                        <strong>состояния гонки (race conditions)</strong>. Для их предотвращения используются механизмы
+                        синхронизации: мьютексы, семафоры, мониторы, критические секции. Классические ошибки –
+                        <strong>взаимная блокировка (deadlock)</strong> и <strong>«голодание» (starvation)</strong>.
+                    </p>
+
+                    <!-- ЧАСТЬ 4 -->
+                    <h2>4. Системное программное обеспечение</h2>
+
+                    <h3>4.1. Операционные системы</h3>
+                    <p>Операционная система (ОС) – это комплекс программ, который выступает посредником между
+                        пользователем и приложениями, с одной стороны, и аппаратурой компьютера – с другой.</p>
+
+                    <!-- ТАБЛИЦА 3: Функции ОС -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Функция ОС</th>
+                                    <th>Что обеспечивает</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Управление процессами</td>
+                                    <td>Запуск, планирование и переключение задач</td>
+                                </tr>
+                                <tr>
+                                    <td>Управление памятью</td>
+                                    <td>Выделение памяти и защита процессов</td>
+                                </tr>
+                                <tr>
+                                    <td>Управление файлами</td>
+                                    <td>Создание, хранение, поиск и удаление файлов</td>
+                                </tr>
+                                <tr>
+                                    <td>Управление устройствами</td>
+                                    <td>Взаимодействие с драйверами и периферией</td>
+                                </tr>
+                                <tr>
+                                    <td>Безопасность</td>
+                                    <td>Учётные записи, права доступа, защита данных</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>4.2. Утилиты</h3>
+                    <p>Утилиты (сервисные программы) – это вспомогательные программы, расширяющие возможности ОС:
+                        диспетчеры файлов, архиваторы, средства диагностики, антивирусы, программы резервного
+                        копирования.</p>
+
+                    <h3>4.3. Драйверы устройств</h3>
+                    <p>Драйвер – это программа, которая обеспечивает взаимодействие операционной системы с конкретным
+                        аппаратным устройством. Драйверы работают в ядре ОС и имеют доступ ко всем системным ресурсам.
+                    </p>
+
+                    <!-- ТАБЛИЦА 4: Типы драйверов -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Тип драйвера</th>
+                                    <th>Роль в системе</th>
+                                    <th>Пример</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Шинный</td>
+                                    <td>Организует обмен по шине</td>
+                                    <td>Драйвер USB-контроллера</td>
+                                </tr>
+                                <tr>
+                                    <td>Функциональный</td>
+                                    <td>Управляет конкретным устройством</td>
+                                    <td>Драйвер принтера или клавиатуры</td>
+                                </tr>
+                                <tr>
+                                    <td>Фильтр-драйвер</td>
+                                    <td>Дополняет или изменяет обработку данных</td>
+                                    <td>Фильтр сетевого трафика</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Картинка 3: Драйверы и железо -->
+                    <div class="text-center my-4 p-4 bg-white rounded-4 border">
+                        <h5 class="fw-bold text-secondary mb-3">Драйвер – мост между ОС и оборудованием</h5>
+                        <img src="assets/лекция2.3.png"
+                            alt="Материнская плата" class="img-fluid rounded-3"
+                            style="width: 100%; height: 450px; object-fit: contain;">
+                        <p class="small text-muted mt-2 mb-0">Без драйвера операционная система не сможет использовать
+                            устройство.</p>
+                    </div>
+
+                    <!-- ЧАСТЬ 5 -->
+                    <h2>5. Инсталляция и деинсталляция ПО</h2>
+
+                    <!-- ТАБЛИЦА 5: Установка и удаление -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Этап</th>
+                                    <th>Инсталляция</th>
+                                    <th>Деинсталляция</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Основное действие</td>
+                                    <td>Копирование файлов и настройка программы</td>
+                                    <td>Удаление файлов и настроек</td>
+                                </tr>
+                                <tr>
+                                    <td>Системные изменения</td>
+                                    <td>Записи в реестре, ярлыки, драйверы</td>
+                                    <td>Очистка записей, ярлыков и связей</td>
+                                </tr>
+                                <tr>
+                                    <td>Инструменты</td>
+                                    <td>Инсталлятор, магазин приложений</td>
+                                    <td>Штатное удаление ОС, деинсталлятор</td>
+                                </tr>
+                                <tr>
+                                    <td>Возможный риск</td>
+                                    <td>Несовместимость, лишние компоненты</td>
+                                    <td>Остаточные файлы и записи</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ЧАСТЬ 6 -->
+                    <h2>6. Файловые системы</h2>
+                    <p>Файловая система – это часть операционной системы, которая организует хранение и доступ к файлам
+                        и папкам на носителях информации.</p>
+
+                    <h3>6.1. Принципы размещения и именования файлов</h3>
+                    <p>Файл – это поименованная область данных на носителе. Каждый файл имеет имя и расширение. Файлы
+                        организованы в иерархическую структуру: каталоги могут содержать другие каталоги и файлы,
+                        образуя дерево.</p>
+
+                    <!-- Картинка 4: Файловая система -->
+                    <div class="text-center my-4">
+                        <img src="assets/лекция2.4.png"
+                            alt="Файловая система" class="img-fluid rounded-4 shadow-sm"
+                            style="width: 100%; height: 450px; object-fit: contain;">
+                        <p class="text-muted small mt-2">Иерархия папок: от корневого каталога до конкретного файла.</p>
+                    </div>
+
+                    <h3>6.2. Шаблоны для описания групп файлов (маски)</h3>
+                    <p>Для групповых операций с файлами используются <span class="term-highlight">маски</span> –
+                        строковые выражения с подстановочными знаками.</p>
+
+                    <!-- ТАБЛИЦА 6: Файловые маски -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Маска</th>
+                                    <th>Что означает</th>
+                                    <th>Примеры совпадений</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>*.txt</td>
+                                    <td>Любое имя, расширение .txt</td>
+                                    <td>notes.txt, report.txt</td>
+                                </tr>
+                                <tr>
+                                    <td>doc*</td>
+                                    <td>Имя начинается с doc</td>
+                                    <td>doc1, document.pdf</td>
+                                </tr>
+                                <tr>
+                                    <td>file?.txt</td>
+                                    <td>file + один любой символ + .txt</td>
+                                    <td>file1.txt, fileA.txt</td>
+                                </tr>
+                                <tr>
+                                    <td>[a-z]*.doc</td>
+                                    <td>Имя начинается со строчной латинской буквы</td>
+                                    <td>a-report.doc, b1.doc</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Картинка 5: Поиск по маскам -->
+                    <div class="row align-items-center my-4">
+                        <div class="col-md-4">
+                            <img src="assets/лекция2.5.jpg"
+                                alt="Поиск файлов" class="img-fluid rounded-3 shadow-sm">
+                        </div>
+                        <div class="col-md-8">
+                            <p class="text-muted mb-0"><strong>Маски</strong> позволяют находить и обрабатывать целые
+                                группы файлов, не перечисляя каждое имя вручную. Это незаменимый инструмент при массовых
+                                операциях.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Заключение:</strong> Программное обеспечение образует многоуровневую систему: от
+                        системного уровня, обеспечивающего само функционирование компьютера, до прикладного, решающего
+                        задачи пользователя. Владение инструментами установки, удаления программ и работы с файловыми
+                        масками остаётся практическим навыком, необходимым каждому пользователю.
+                    </div>
+                </div>
+
+                <!-- Блок с играми -->
+                <h4 class="fw-bold mb-4" style="color: var(--deep-teal);">Сделай несколько заданий для закрепления материала:
+                </h4>
+
+                <div id="gamesContainer">
+
+                    <!-- Игра 1: Сортировка ПО (Drag & Drop) -->
+                    <div class="mini-game-card" id="game1">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold mb-3">Задание 1: Классификация ПО</h5>
+                            <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check1"></i>
+                        </div>
+                        <p>Перетащите примеры программ в правильные категории.</p>
+
+                        <div class="game-zone mb-3">
+                            <div class="draggable-item" draggable="true" data-type="sys" id="item1">Операционная система
+                            </div>
+                            <div class="draggable-item" draggable="true" data-type="app" id="item2">Браузер</div>
+                            <div class="draggable-item" draggable="true" data-type="tool" id="item3">Компилятор</div>
+                            <div class="draggable-item" draggable="true" data-type="sys" id="item4">Драйвер</div>
+                        </div>
+
+                        <div class="game-zone">
+                            <div class="drop-zone" data-accept="sys">
+                                <h6>Системное</h6>
+                            </div>
+                            <div class="drop-zone" data-accept="app">
+                                <h6>Прикладное</h6>
+                            </div>
+                            <div class="drop-zone" data-accept="tool">
+                                <h6>Инструментальное</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Игра 2: Соединение пар (ОС и функции) -->
+                    <div class="mini-game-card" id="game2">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold mb-3">Задание 2: Функции ОС</h5>
+                            <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check2"></i>
+                        </div>
+                        <p>Соедините функцию ОС с её описанием.</p>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="match-item" data-id="mem" onclick="selectMatch(this)">Управление памятью
+                                </div>
+                                <div class="match-item" data-id="proc" onclick="selectMatch(this)">Управление процессами
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="match-item" data-id="proc" onclick="selectMatch(this)">Запуск и переключение
+                                    задач</div>
+                                <div class="match-item" data-id="mem" onclick="selectMatch(this)">Выделение памяти и
+                                    защита</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Игра 3: Найди ошибку (Драйверы) -->
+                    <div class="mini-game-card" id="game3">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold mb-3">Задание 3: Типы драйверов</h5>
+                            <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check3"></i>
+                        </div>
+                        <p>Нажмите на строку, где <strong>неправильно</strong> описан тип драйвера.</p>
+
+                        <div class="bug-item" onclick="checkBug(this, false)">
+                            <strong>Шинный драйвер:</strong> Организует обмен по шине (пример: USB-контроллер)
+                        </div>
+                        <div class="bug-item" onclick="checkBug(this, true)">
+                            <strong>Функциональный драйвер:</strong> Дополняет или изменяет обработку данных
+                        </div>
+                        <div class="bug-item" onclick="checkBug(this, false)">
+                            <strong>Фильтр-драйвер:</strong> Промежуточное звено для дополнительной обработки
+                        </div>
+                    </div>
+
+                    <!-- Игра 4: Файловые маски (Выбор правильного ответа) -->
+                    <div class="mini-game-card" id="game4">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold mb-3">Задание 4: Файловые маски</h5>
+                            <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check4"></i>
+                        </div>
+                        <p>Какая маска соответствует файлу <strong>file10.txt</strong>?</p>
+                        <div class="game-option" onclick="checkAnswer(4, this, false)">file?.txt</div>
+                        <div class="game-option" onclick="checkAnswer(4, this, true)">file*.txt</div>
+                        <div class="game-option" onclick="checkAnswer(4, this, false)">file[0-9].txt</div>
+                    </div>
+
+                    <!-- Игра 5: Android vs iOS (Сортировка) -->
+                    <div class="mini-game-card" id="game5">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold mb-3">Задание 5: Мобильные ОС</h5>
+                            <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check5"></i>
+                        </div>
+                        <p>Перетащите характеристики в правильную колонку.</p>
+
+                        <div class="game-zone mb-3">
+                            <div class="draggable-item" draggable="true" data-type="android" id="item5_1">Открытый
+                                исходный код</div>
+                            <div class="draggable-item" draggable="true" data-type="ios" id="item5_2">Закрытая
+                                экосистема</div>
+                            <div class="draggable-item" draggable="true" data-type="ios" id="item5_3">App Store</div>
+                            <div class="draggable-item" draggable="true" data-type="android" id="item5_4">Sideloading
+                            </div>
+                        </div>
+
+                        <div class="game-zone">
+                            <div class="drop-zone" data-accept="android">
+                                <h6>Android</h6>
+                            </div>
+                            <div class="drop-zone" data-accept="ios">
+                                <h6>iOS</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Кнопка завершения -->
+                <div class="text-center mt-5">
+                    <button id="finishBtn" class="btn btn-secondary btn-lg rounded-pill px-5" disabled
+                        onclick="completeLecture()">
+                        Завершить лекцию
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно успеха -->
+    <div class="modal fade victory-modal" id="victoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <i class="bi bi-trophy-fill victory-icon"></i>
+                    <h3 class="fw-bold mt-3" style="color: var(--deep-teal);">Поздравляем!</h3>
+                    <p class="text-muted">Вы успешно прошли лекцию 2 и все мини-игры.</p>
+                    <p class="fw-bold" style="color: var(--rust-orange);">Прогресс сохранен!</p>
+                    <a href="index.html" class="btn btn-danger rounded-pill w-100 mt-3">Вернуться на главную</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const lectureId = urlParams.get('id') || 2; // По умолчанию 2
+
+        let gamesState = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        // --- Игра 1 и 5: Drag & Drop (универсальная логика) ---
+        const draggables = document.querySelectorAll('.draggable-item');
+        const dropZones = document.querySelectorAll('.drop-zone');
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => {
+                draggable.classList.add('dragging');
+            });
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => {
+                e.preventDefault();
+                zone.classList.add('drag-over');
+            });
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('drag-over');
+            });
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const dragging = document.querySelector('.dragging');
+                if (dragging) {
+                    const itemType = dragging.getAttribute('data-type');
+                    const zoneAccept = zone.getAttribute('data-accept');
+
+                    if (itemType === zoneAccept) {
+                        zone.appendChild(dragging);
+                        dragging.setAttribute('draggable', 'false');
+                        dragging.style.cursor = 'default';
+                        dragging.style.backgroundColor = '#d1e7dd';
+                        dragging.style.borderColor = '#98B89A';
+
+                        // Проверка завершения для конкретной игры
+                        checkDragDropCompletion(dragging);
+                    } else {
+                        // Возврат на место
+                        dragging.parentElement.appendChild(dragging); // Упрощенно, возвращаем в исходный контейнер (если он есть) или оставляем
+                        dragging.style.backgroundColor = '';
+                    }
+                }
+            });
+        });
+
+        function checkDragDropCompletion(lastItem) {
+            // Определяем, к какой игре относится элемент
+            const gameCard = lastItem.closest('.mini-game-card');
+            const gameId = parseInt(gameCard.id.replace('game', ''));
+
+            const totalItems = gameCard.querySelectorAll('.draggable-item').length;
+            const placedItems = gameCard.querySelectorAll('.drop-zone .draggable-item').length;
+
+            if (totalItems === placedItems) {
+                completeGame(gameId);
+            }
+        }
+
+        // --- Игра 2: Match ---
+        let selectedMatch = null;
+        function selectMatch(el) {
+            if (el.classList.contains('matched')) return;
+
+            if (!selectedMatch) {
+                selectedMatch = el;
+                el.classList.add('selected');
+            } else {
+                if (selectedMatch === el) {
+                    selectedMatch.classList.remove('selected');
+                    selectedMatch = null;
+                    return;
+                }
+
+                if (selectedMatch.getAttribute('data-id') === el.getAttribute('data-id') &&
+                    selectedMatch.parentElement !== el.parentElement) {
+                    selectedMatch.classList.add('matched');
+                    el.classList.add('matched');
+                    selectedMatch.classList.remove('selected');
+                    selectedMatch = null;
+
+                    // Проверка завершения игры 2
+                    const gameCard = document.getElementById('game2');
+                    if (gameCard.querySelectorAll('.match-item.matched').length === 4) {
+                        completeGame(2);
+                    }
+                } else {
+                    selectedMatch.classList.remove('selected');
+                    el.classList.add('selected');
+                    setTimeout(() => el.classList.remove('selected'), 500);
+                    selectedMatch = null;
+                }
+            }
+        }
+
+        // --- Игра 3: Find Bug ---
+        function checkBug(el, isCorrect) {
+            if (gamesState[3]) return;
+            if (isCorrect) {
+                el.classList.add('right');
+                completeGame(3);
+            } else {
+                el.classList.add('wrong');
+                setTimeout(() => el.classList.remove('wrong'), 500);
+            }
+        }
+
+        // --- Игра 4: Test (File masks) ---
+        function checkAnswer(gameId, element, isCorrect) {
+            if (gamesState[gameId]) return;
+            const options = element.parentElement.querySelectorAll('.game-option');
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                element.innerHTML += ' <i class="bi bi-check-lg"></i>';
+                options.forEach(opt => {
+                    if (opt !== element) opt.style.opacity = '0.5';
+                    opt.style.pointerEvents = 'none';
+                });
+                completeGame(gameId);
+            } else {
+                element.classList.add('wrong');
+                setTimeout(() => element.classList.remove('wrong'), 500);
+            }
+        }
+
+        // --- Общая логика ---
+        function completeGame(id) {
+            if (gamesState[id]) return;
+            gamesState[id] = true;
+            document.getElementById(`check${id}`).classList.remove('d-none');
+            document.getElementById(`game${id}`).classList.add('completed');
+            checkAllGames();
+        }
+
+        function checkAllGames() {
+            const allPassed = Object.values(gamesState).every(v => v === true);
+            const btn = document.getElementById('finishBtn');
+
+            if (allPassed) {
+                btn.disabled = false;
+                btn.classList.remove('btn-secondary');
+                btn.classList.add('btn-danger');
+                btn.innerHTML = 'Завершить лекцию <i class="bi bi-arrow-right ms-2"></i>';
+            }
+        }
+
+        function completeLecture() {
+            localStorage.setItem(`lecture_${lectureId}_passed`, 'true');
+            const victoryModal = new bootstrap.Modal(document.getElementById('victoryModal'));
+            victoryModal.show();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const isPassed = localStorage.getItem(`lecture_${lectureId}_passed`) === 'true';
+            if (isPassed) {
+                document.getElementById('finishBtn').disabled = false;
+                document.getElementById('finishBtn').classList.remove('btn-secondary');
+                document.getElementById('finishBtn').classList.add('btn-success');
+                document.getElementById('finishBtn').innerHTML = 'Лекция пройдена <i class="bi bi-check-lg ms-2"></i>';
+
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById(`check${i}`).classList.remove('d-none');
+                    document.getElementById(`game${i}`).classList.add('completed');
+                    document.getElementById(`game${i}`).style.pointerEvents = 'none';
+                    document.getElementById(`game${i}`).style.opacity = '0.8';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

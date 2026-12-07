@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аксель – Лекция 3: Правовое регулирование ПО</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/axel.png">
+  <style>
+    /* Стили для страницы лекции */
+    .lecture-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border-top: 6px solid var(--rust-orange);
+      line-height: 1.7;
+    }
+
+    .lecture-content h2 {
+      color: var(--deep-teal);
+      font-weight: 700;
+      margin-top: 2rem;
+      border-bottom: 2px solid var(--light-yellow);
+      padding-bottom: 0.5rem;
+    }
+
+    .lecture-content h3 {
+      color: var(--rust-orange);
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+
+    .lecture-content h4 {
+      color: var(--steel-blue);
+      font-weight: 600;
+      margin-top: 1.2rem;
+    }
+
+    .table-custom {
+      width: 100%;
+      margin: 1.5rem 0;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .table-custom th {
+      background-color: var(--deep-teal);
+      color: white;
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    .table-custom td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+    }
+
+    .table-custom tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-custom tr:nth-child(even) td {
+      background-color: #f9f9f9;
+    }
+
+    .term-highlight {
+      background-color: var(--light-yellow);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .info-box {
+      background-color: #e7f1ff;
+      border-left: 4px solid var(--steel-blue);
+      padding: 15px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+
+    .warning-box {
+      background-color: #fff3cd;
+      border-left: 4px solid var(--rust-orange);
+      padding: 15px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+
+    /* Стили для игр */
+    .mini-game-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid var(--steel-blue);
+      transition: all 0.3s;
+    }
+
+    .mini-game-card.completed {
+      border-left-color: var(--sage-green);
+      background-color: #f0fdf4;
+    }
+
+    .game-option {
+      cursor: pointer;
+      padding: 10px 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+
+    .game-option:hover {
+      border-color: var(--steel-blue);
+      background-color: #f8f9fa;
+    }
+
+    .game-option.correct {
+      border-color: var(--sage-green);
+      background-color: #d1e7dd;
+    }
+
+    .game-option.wrong {
+      border-color: var(--rust-orange);
+      background-color: #f8d7da;
+    }
+
+    /* Стили для Drag & Drop */
+    .draggable-item {
+      cursor: grab;
+      padding: 10px 15px;
+      background: var(--light-yellow);
+      border: 2px solid var(--rust-orange);
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .drop-zone {
+      flex: 1;
+      min-height: 120px;
+      border: 2px dashed #ccc;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .drop-zone h6 {
+      text-align: center;
+      color: #6c757d;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .drop-zone.drag-over {
+      background: #e7f1ff;
+      border-color: var(--steel-blue);
+    }
+
+    /* Стили для Match */
+    .match-item {
+      cursor: pointer;
+      padding: 12px;
+      background: #fff;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+
+    .match-item.selected {
+      border-color: var(--rust-orange);
+      background: var(--light-yellow);
+    }
+
+    .match-item.matched {
+      border-color: var(--sage-green);
+      background: #d1e7dd;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Стили для игры "Найди ошибку" */
+    .bug-item {
+      padding: 10px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+
+    .bug-item:hover {
+      border-color: var(--steel-blue);
+    }
+
+    .bug-item.wrong {
+      border-color: var(--rust-orange);
+      background: #f8d7da;
+      animation: shake 0.5s;
+    }
+
+    .bug-item.right {
+      border-color: var(--sage-green);
+      background: #d1e7dd;
+    }
+
+    /* Модальное окно */
+    .victory-modal .modal-content {
+      border-radius: 20px;
+      border: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .victory-icon {
+      font-size: 4rem;
+      color: var(--rust-orange);
+      animation: bounceIn 1s;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shake {
+      0% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+
+      75% {
+        transform: translateX(-5px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-light-custom">
+
+  <!-- Шапка -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark-custom py-3 mb-4">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="#" style="color: var(--light-yellow);">
+          <!-- Прозрачный контейнер для логотипа -->
+          <div class="d-flex align-items-center justify-content-center me-2 overflow-hidden"
+            style="width: 38px; height: 38px;">
+            <img src="assets/axel.png" alt="Логотип" style="width: 100%; height: 100%; object-fit: contain;">
+          </div>
+          Учимся с Акселем
+        </a>
+      <div class="ms-auto">
+        <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill">
+          <i class="bi bi-arrow-left me-1"></i> К списку лекций
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container pb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <div class="text-center mb-5">
+          <span class="badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill">Лекция 3</span>
+          <h1 class="fw-bold" style="color: var(--deep-teal);">Правовое регулирование ПО</h1>
+          <p class="text-muted">Лицензии, авторское право и ответственность в РФ</p>
+        </div>
+
+        <div class="lecture-content mb-5">
+          <p class="lead">Программное обеспечение и цифровые ресурсы являются объектами интеллектуальной собственности,
+            и их использование регулируется законодательством Российской Федерации. Понимание правовых основ необходимо
+            каждому пользователю и разработчику: оно определяет, какие действия с программным обеспечением допустимы,
+            какие требуют разрешения правообладателя и какая ответственность наступает за нарушения.</p>
+
+          <p>В современном мире, где цифровые продукты пронизывают все сферы жизни, незнание законов не освобождает от
+            ответственности. Ежедневно миллионы пользователей устанавливают программы, скачивают музыку, используют
+            фотографии и тексты. Однако далеко не все задумываются о том, что за каждым цифровым объектом стоит автор,
+            чьи права защищены законом. Нарушение этих прав может привести к серьёзным последствиям – от штрафов до
+            уголовной ответственности. Данная лекция поможет вам разобраться в тонкостях российского законодательства в
+            области программного обеспечения и цифровых ресурсов.</p>
+
+          <!-- КАРТИНКА 1: Вводная -->
+          <div class="text-center my-4">
+            <img src="assets/лекция3.1.webp" alt="Юридическая тема, книги и молоток судьи"
+              class="img-fluid rounded-4 shadow-sm" style="width: 100%; height: 450px; object-fit: contain;">
+            <p class="text-muted small mt-2">Программное обеспечение охраняется как объект авторского права.</p>
+          </div>
+
+          <!-- ЧАСТЬ 1 -->
+          <h2>1. Законодательная база Российской Федерации</h2>
+          <p>Основу правового регулирования программного обеспечения в России составляет <span
+              class="term-highlight">часть четвёртая Гражданского кодекса РФ</span>, посвящённая интеллектуальной
+            собственности. Программы для ЭВМ приравниваются к произведениям литературы и охраняются как объекты
+            авторского права. Это означает, что исключительное право на программу принадлежит её автору или иному
+            правообладателю, и использование программы третьими лицами допускается только с их согласия.</p>
+
+          <p>Ключевые нормы содержатся в статьях <strong>1235–1237 ГК РФ</strong>, регулирующих лицензионные договоры.
+            Согласно этим нормам, правообладатель может предоставить право использования программы другому лицу на
+            определённых условиях, либо полностью передать исключительное право. Без такого разрешения любое
+            использование (воспроизведение, распространение, модификация) является незаконным.</p>
+
+          <p>Важно понимать, что авторское право на программу возникает автоматически в момент её создания, без
+            необходимости регистрации. Однако для коммерческих продуктов правообладатели часто регистрируют свои права в
+            Роспатенте, чтобы иметь официальное подтверждение. Это особенно важно при судебных спорах.</p>
+
+          <div class="warning-box">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Важно:</strong> Уголовная ответственность за наиболее серьёзные нарушения авторских прав установлена
+            статьёй 146 Уголовного кодекса РФ «Нарушение авторских и смежных прав». Административная и
+            гражданско-правовая ответственность также предусмотрены законодательством.
+          </div>
+
+          <!-- ЧАСТЬ 2 -->
+          <h2>2. Лицензирование программного обеспечения</h2>
+          <p>Лицензия – это юридический документ, определяющий условия, на которых правообладатель разрешает
+            использование своего программного обеспечения. С юридической точки зрения лицензии делятся на два основных
+            вида: проприетарные и открытые (Open Source).</p>
+
+          <h3>2.1. Проприетарная лицензия</h3>
+          <p>Проприетарная лицензия предполагает сохранение всех прав за правообладателем. Пользователь получает
+            ограниченный набор прав, как правило, только на использование программы в определённых целях. Исходный код
+            обычно не предоставляется, а модификация и распространение запрещены. Типичный пример – <span
+              class="term-highlight">лицензионное соглашение с конечным пользователем (EULA)</span>, которое
+            пользователь принимает при установке коммерческого продукта.</p>
+          <p>Проприетарная модель нацелена на защиту коммерческих интересов разработчика: исходный код скрывается, чтобы
+            конкуренты не могли скопировать архитектуру и алгоритмы. Примерами могут служить операционные системы
+            Windows и macOS, пакеты Adobe Creative Suite, Microsoft Office.</p>
+
+          <h3>2.2. Открытая лицензия (Open Source)</h3>
+          <p>Открытая лицензия предоставляет пользователю четыре базовые свободы:</p>
+          <ul>
+            <li>Запускать программу в любых целях.</li>
+            <li>Изучать её работу и модифицировать.</li>
+            <li>Распространять копии.</li>
+            <li>Распространять модифицированные версии.</li>
+          </ul>
+
+          <!-- ТАБЛИЦА 1: Виды лицензий -->
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Критерий</th>
+                  <th>Проприетарная лицензия</th>
+                  <th>Открытая лицензия (Open Source)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Доступ к исходному коду</td>
+                  <td>Обычно закрыт</td>
+                  <td>Предоставляется</td>
+                </tr>
+                <tr>
+                  <td>Модификация</td>
+                  <td>Как правило, запрещена</td>
+                  <td>Разрешена</td>
+                </tr>
+                <tr>
+                  <td>Распространение</td>
+                  <td>Ограничено или запрещено</td>
+                  <td>Разрешено на условиях лицензии</td>
+                </tr>
+                <tr>
+                  <td>Коммерческое использование</td>
+                  <td>Требует соответствующей лицензии</td>
+                  <td>Обычно возможно, но с условиями</td>
+                </tr>
+                <tr>
+                  <td>Примеры</td>
+                  <td>EULA коммерческих программ</td>
+                  <td>MIT, BSD, Apache, GNU GPL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2.3. Группы открытых лицензий</h3>
+          <p>Открытые лицензии, в свою очередь, делятся на две группы:</p>
+
+          <!-- ТАБЛИЦА 2: Открытые лицензии -->
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Группа лицензий</th>
+                  <th>Примеры</th>
+                  <th>Обязанность раскрывать исходный код производного ПО</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Permissive (либеральные)</td>
+                  <td>MIT, BSD, Apache</td>
+                  <td>Обычно нет</td>
+                </tr>
+                <tr>
+                  <td>Copyleft</td>
+                  <td>GNU GPL, MPL</td>
+                  <td>Да, при распространении производного произведения на тех же условиях</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Permissive (либеральные)</strong> лицензии позволяют использовать открытый код для создания
+            коммерческого проприетарного ПО без обязательства раскрывать исходный код производных продуктов.
+            <strong>Copyleft</strong> («вирусные») лицензии требуют, чтобы все производные произведения распространялись
+            на тех же условиях, то есть оставались открытыми. Это защищает свободное ПО от «присвоения» и превращения в
+            закрытое.</p>
+
+          <h3>2.4. Свободное и бесплатное ПО</h3>
+          <p>Важно различать свободное ПО и бесплатное ПО. <span class="term-highlight">Свободное ПО (Free
+              Software)</span> – это вопрос свободы, а не цены: оно может продаваться, но пользователь сохраняет права
+            на модификацию и распространение. Проприетарное ПО, напротив, может быть бесплатным (freeware), но при этом
+            закрытым и ограниченным в правах использования.</p>
+
+          <!-- ТАБЛИЦА 3: Свободное и бесплатное ПО -->
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Понятие</th>
+                  <th>Главный признак</th>
+                  <th>Может ли быть платным</th>
+                  <th>Может ли быть закрытым</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Свободное ПО</td>
+                  <td>Свобода использования, изучения, изменения и распространения</td>
+                  <td>Да</td>
+                  <td>Нет</td>
+                </tr>
+                <tr>
+                  <td>Бесплатное ПО (freeware)</td>
+                  <td>Отсутствие платы за использование</td>
+                  <td>Нет</td>
+                  <td>Да</td>
+                </tr>
+                <tr>
+                  <td>Проприетарное ПО</td>
+                  <td>Права сосредоточены у правообладателя</td>
+                  <td>Да или нет</td>
+                  <td>Да</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Существует также модель <strong>двойного лицензирования</strong>, при которой один и тот же продукт
+            распространяется одновременно под свободной и проприетарной лицензиями, давая пользователю выбор в
+            зависимости от целей и готовности платить.</p>
+
+          <!-- КАРТИНКА 2: Свободное ПО vs Проприетарное -->
+          <div class="row align-items-center my-4">
+            <div class="col-md-6">
+              <img src="assets/лекция3.2.jpg" alt="Свободное ПО и открытый код" class="img-fluid rounded-3 shadow-sm">
+            </div>
+            <div class="col-md-6">
+              <p class="text-muted mb-0"><strong>Совет:</strong> Свободное ПО – это вопрос свободы, а не цены. Оно может
+                продаваться, но пользователь сохраняет права на модификацию и распространение.</p>
+            </div>
+          </div>
+
+          <!-- ЧАСТЬ 3 -->
+          <h2>3. Коммерческое и некоммерческое использование</h2>
+          <p>Коммерческое использование программного обеспечения предполагает извлечение прибыли: продажу лицензий,
+            предоставление платных услуг на базе ПО, использование его в бизнес-процессах компании. Для проприетарного
+            ПО коммерческое использование требует приобретения соответствующей лицензии. Для свободного ПО коммерческое
+            использование, как правило, разрешено, но может накладывать обязательства (например, раскрытие исходного
+            кода при распространении производных продуктов под GPL).</p>
+
+          <p>Некоммерческое использование – это использование без цели извлечения прибыли: личное обучение,
+            исследовательская деятельность, благотворительные проекты. Многие проприетарные лицензии допускают
+            бесплатное некоммерческое использование (например, академические лицензии), но это всегда должно быть явно
+            указано в условиях лицензии.</p>
+
+          <div class="info-box">
+            <strong>Нарушение:</strong> Нарушением является не только коммерческое использование без лицензии, но и
+            любое использование за пределами прав, предоставленных лицензией. Например, установка проприетарной
+            программы на большее число компьютеров, чем разрешено лицензией, или распространение копий без разрешения
+            правообладателя.
+          </div>
+
+          <!-- ЧАСТЬ 4 -->
+          <h2>4. Ответственность за неправомерное использование ПО</h2>
+          <p>Законодательство РФ предусматривает три вида ответственности за нарушения в сфере использования
+            программного обеспечения и цифровых ресурсов: гражданско-правовую, административную и уголовную.</p>
+
+          <h3>4.1. Гражданско-правовая ответственность</h3>
+          <p>Правообладатель вправе требовать возмещения убытков, выплаты компенсации (вместо возмещения убытков) и
+            пресечения действий, нарушающих его право. Компенсация может составлять от 10 тысяч до 5 миллионов рублей в
+            зависимости от характера нарушения. Гражданские споры рассматриваются судами общей юрисдикции или
+            арбитражными судами.</p>
+
+          <h3>4.2. Административная ответственность</h3>
+          <p>Статья 7.12 КоАП РФ предусматривает ответственность за нарушение авторских и смежных прав в целях
+            извлечения дохода, а также за незаконное использование контрафактных экземпляров. Санкции включают штрафы и
+            конфискацию контрафактных экземпляров и оборудования, использованного для их создания.</p>
+
+          <h3>4.3. Уголовная ответственность</h3>
+          <p>Уголовная ответственность наступает за наиболее опасные деяния. Статья 146 УК РФ состоит из трёх частей:
+          </p>
+          <ul>
+            <li><strong>Часть 1</strong> – плагиат (присвоение авторства), причинивший крупный ущерб. Наказание: штраф
+              до 200 тысяч рублей, обязательные работы до 480 часов, исправительные работы до 1 года или арест до 6
+              месяцев.</li>
+            <li><strong>Часть 2</strong> – незаконное использование объектов авторского права (включая программное
+              обеспечение), а также приобретение, хранение, перевозка контрафактных экземпляров в целях сбыта,
+              совершённые в крупном размере. Наказание: штраф до 200 тысяч рублей, обязательные работы до 480 часов,
+              исправительные работы до 2 лет, принудительные работы до 2 лет или лишение свободы до 2 лет.</li>
+            <li><strong>Часть 3</strong> – те же деяния, совершённые группой лиц по предварительному сговору или
+              организованной группой, в особо крупном размере, либо с использованием служебного положения. Наказание:
+              принудительные работы до 5 лет или лишение свободы до 6 лет со штрафом до 500 тысяч рублей.</li>
+          </ul>
+
+          <!-- ТАБЛИЦА 4: Виды ответственности -->
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Вид ответственности</th>
+                  <th>Норма</th>
+                  <th>За что наступает</th>
+                  <th>Возможные последствия</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Гражданско-правовая</td>
+                  <td>ГК РФ</td>
+                  <td>Нарушение исключительного права</td>
+                  <td>Возмещение убытков, компенсация, прекращение нарушения</td>
+                </tr>
+                <tr>
+                  <td>Административная</td>
+                  <td>Ст. 7.12 КоАП РФ</td>
+                  <td>Незаконное использование контрафактных экземпляров в целях извлечения дохода</td>
+                  <td>Штраф, конфискация экземпляров и оборудования</td>
+                </tr>
+                <tr>
+                  <td>Уголовная</td>
+                  <td>Ст. 146 УК РФ</td>
+                  <td>Плагиат, незаконное использование объектов авторского права, оборот контрафакта в крупном размере
+                  </td>
+                  <td>Штраф, обязательные/исправительные/принудительные работы, арест или лишение свободы</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4.4. Пороги крупного и особо крупного размера</h3>
+          <p>Важно отметить, что пороги ответственности были изменены Федеральным законом от 12.06.2024 № 133-ФЗ.
+            Согласно актуальной редакции примечания к статье 146 УК РФ:</p>
+
+          <!-- ТАБЛИЦА 5: Пороги УК РФ -->
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Категория</th>
+                  <th>Стоимость экземпляров или прав на использование</th>
+                  <th>Значение для ответственности</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Крупный размер</td>
+                  <td>Более 500 000 рублей</td>
+                  <td>Основание для квалификации деяний по ч. 2 и ч. 3 ст. 146 УК РФ</td>
+                </tr>
+                <tr>
+                  <td>Особо крупный размер</td>
+                  <td>Более 2 000 000 рублей</td>
+                  <td>Отягчающий квалифицирующий признак</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Это означает, что для привлечения к уголовной ответственности по частям 2 и 3 статьи 146 УК РФ теперь
+            требуется причинение более значительного ущерба, чем ранее. Однако это не отменяет гражданской и
+            административной ответственности за нарушения меньшего масштаба.</p>
+
+          <!-- КАРТИНКА 3: Ответственность -->
+          <div class="text-center my-4 p-4 bg-white rounded-4 border">
+            <h5 class="fw-bold text-secondary mb-3">Ответственность за нарушения</h5>
+            <img src="assets/лекция3.3.webp" alt="Закон и суд" class="img-fluid rounded-3"
+              style="width: 100%; height: 450px; object-fit: contain;">
+            <p class="small text-muted mt-2 mb-0">За наиболее серьёзные нарушения предусмотрена уголовная
+              ответственность.</p>
+          </div>
+
+          <h3>4.5. Практические аспекты</h3>
+          <p>Под незаконным использованием понимается воспроизведение, распространение, публикация с изменениями без
+            согласия автора, переиздание без разрешения. Размещение в интернете программного обеспечения, фильмов,
+            музыки или книг без разрешения правообладателя, если это наносит крупный ущерб, квалифицируется как
+            уголовное преступление. Ответственности подлежат как администраторы пиратских сайтов, так и лица,
+            осуществляющие массовую продажу контрафактных цифровых копий.</p>
+
+          <div class="info-box">
+            <strong>Заключение:</strong> Правовое регулирование программного обеспечения в Российской Федерации
+            основывается на признании программ объектами авторского права и защите исключительных прав правообладателей.
+            Пользователь должен осознавать, что любое использование ПО за пределами условий лицензии является
+            нарушением. Свободное ПО предоставляет широкие возможности для использования и модификации, но и оно
+            регулируется лицензией, несоблюдение которой влечёт ответственность. Проприетарное ПО требует приобретения
+            лицензии и строгого соблюдения её условий. За наиболее серьёзные нарушения предусмотрена уголовная
+            ответственность по статье 146 УК РФ, пороги которой были повышены в 2024 году. Соблюдение законодательства в
+            области интеллектуальной собственности — обязательное условие законной работы с цифровыми ресурсами.
+          </div>
+        </div>
+
+        <!-- Блок с играми -->
+        <h4 class="fw-bold mb-4" style="color: var(--deep-teal);">Сделай несколько заданий для закрепления материала:</h4>
+
+        <div id="gamesContainer">
+
+          <!-- Игра 1: Сортировка лицензий (Drag & Drop) -->
+          <div class="mini-game-card" id="game1">
+            <div class="d-flex justify-content-between">
+              <h5 class="fw-bold mb-3">Задание 1: Виды лицензий</h5>
+              <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check1"></i>
+            </div>
+            <p>Перетащите характеристики в правильную категорию лицензий.</p>
+
+            <div class="game-zone mb-3">
+              <div class="draggable-item" draggable="true" data-type="prop" id="item1">Исходный код закрыт</div>
+              <div class="draggable-item" draggable="true" data-type="open" id="item2">Разрешена модификация</div>
+              <div class="draggable-item" draggable="true" data-type="prop" id="item3">EULA</div>
+              <div class="draggable-item" draggable="true" data-type="open" id="item4">GNU GPL</div>
+            </div>
+
+            <div class="game-zone">
+              <div class="drop-zone" data-accept="prop">
+                <h6>Проприетарная</h6>
+              </div>
+              <div class="drop-zone" data-accept="open">
+                <h6>Открытая (Open Source)</h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Игра 2: Соединение пар (Ответственность) -->
+          <div class="mini-game-card" id="game2">
+            <div class="d-flex justify-content-between">
+              <h5 class="fw-bold mb-3">Задание 2: Виды ответственности</h5>
+              <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check2"></i>
+            </div>
+            <p>Соедините вид ответственности с нормой закона.</p>
+
+            <div class="row">
+              <div class="col-6">
+                <div class="match-item" data-id="civil" onclick="selectMatch(this)">Гражданско-правовая</div>
+                <div class="match-item" data-id="admin" onclick="selectMatch(this)">Административная</div>
+                <div class="match-item" data-id="crim" onclick="selectMatch(this)">Уголовная</div>
+              </div>
+              <div class="col-6">
+                <div class="match-item" data-id="admin" onclick="selectMatch(this)">Ст. 7.12 КоАП РФ</div>
+                <div class="match-item" data-id="crim" onclick="selectMatch(this)">Ст. 146 УК РФ</div>
+                <div class="match-item" data-id="civil" onclick="selectMatch(this)">ГК РФ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Игра 3: Найди ошибку (Свободное vs Бесплатное) -->
+          <div class="mini-game-card" id="game3">
+            <div class="d-flex justify-content-between">
+              <h5 class="fw-bold mb-3">Задание 3: Свободное ПО</h5>
+              <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check3"></i>
+            </div>
+            <p>Нажмите на строку, где <strong>неправильно</strong> описано свободное ПО.</p>
+
+            <div class="bug-item" onclick="checkBug(this, false)">
+              <strong>Свободное ПО:</strong> Можно использовать, изучать и модифицировать.
+            </div>
+            <div class="bug-item" onclick="checkBug(this, true)">
+              <strong>Свободное ПО:</strong> Обязательно должно быть бесплатным.
+            </div>
+            <div class="bug-item" onclick="checkBug(this, false)">
+              <strong>Свободное ПО:</strong> Может продаваться, но остаётся открытым.
+            </div>
+          </div>
+
+          <!-- Игра 4: Тест (Пороги УК РФ) -->
+          <div class="mini-game-card" id="game4">
+            <div class="d-flex justify-content-between">
+              <h5 class="fw-bold mb-3">Задание 4: Пороги ответственности</h5>
+              <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check4"></i>
+            </div>
+            <p>Какой размер ущерба считается <strong>крупным</strong> по ст. 146 УК РФ (актуальная редакция)?</p>
+            <div class="game-option" onclick="checkAnswer(4, this, false)">Более 100 000 рублей</div>
+            <div class="game-option" onclick="checkAnswer(4, this, true)">Более 500 000 рублей</div>
+            <div class="game-option" onclick="checkAnswer(4, this, false)">Более 2 000 000 рублей</div>
+          </div>
+
+          <!-- Игра 5: Copyleft vs Permissive (Сортировка) -->
+          <div class="mini-game-card" id="game5">
+            <div class="d-flex justify-content-between">
+              <h5 class="fw-bold mb-3">Задание 5: Открытые лицензии</h5>
+              <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check5"></i>
+            </div>
+            <p>Перетащите лицензии в правильную группу.</p>
+
+            <div class="game-zone mb-3">
+              <div class="draggable-item" draggable="true" data-type="perm" id="item5_1">MIT</div>
+              <div class="draggable-item" draggable="true" data-type="copy" id="item5_2">GNU GPL</div>
+              <div class="draggable-item" draggable="true" data-type="perm" id="item5_3">Apache</div>
+              <div class="draggable-item" draggable="true" data-type="copy" id="item5_4">MPL</div>
+            </div>
+
+            <div class="game-zone">
+              <div class="drop-zone" data-accept="perm">
+                <h6>Permissive (либеральные)</h6>
+              </div>
+              <div class="drop-zone" data-accept="copy">
+                <h6>Copyleft</h6>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Кнопка завершения -->
+        <div class="text-center mt-5">
+          <button id="finishBtn" class="btn btn-secondary btn-lg rounded-pill px-5" disabled
+            onclick="completeLecture()">
+            Завершить лекцию
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно успеха -->
+  <div class="modal fade victory-modal" id="victoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body">
+          <i class="bi bi-trophy-fill victory-icon"></i>
+          <h3 class="fw-bold mt-3" style="color: var(--deep-teal);">Поздравляем!</h3>
+          <p class="text-muted">Вы успешно прошли лекцию 3 и все мини-игры.</p>
+          <p class="fw-bold" style="color: var(--rust-orange);">Прогресс сохранен!</p>
+          <a href="index.html" class="btn btn-danger rounded-pill w-100 mt-3">Вернуться на главную</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const lectureId = urlParams.get('id') || 3; // По умолчанию 3
+
+    let gamesState = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+    // --- Универсальная логика Drag & Drop ---
+    const draggables = document.querySelectorAll('.draggable-item');
+    const dropZones = document.querySelectorAll('.drop-zone');
+
+    draggables.forEach(draggable => {
+      draggable.addEventListener('dragstart', () => {
+        draggable.classList.add('dragging');
+      });
+      draggable.addEventListener('dragend', () => {
+        draggable.classList.remove('dragging');
+      });
+    });
+
+    dropZones.forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('drag-over');
+      });
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const dragging = document.querySelector('.dragging');
+        if (dragging) {
+          const itemType = dragging.getAttribute('data-type');
+          const zoneAccept = zone.getAttribute('data-accept');
+
+          if (itemType === zoneAccept) {
+            zone.appendChild(dragging);
+            dragging.setAttribute('draggable', 'false');
+            dragging.style.cursor = 'default';
+            dragging.style.backgroundColor = '#d1e7dd';
+            dragging.style.borderColor = '#98B89A';
+
+            checkDragDropCompletion(dragging);
+          } else {
+            dragging.parentElement.appendChild(dragging);
+            dragging.style.backgroundColor = '';
+          }
+        }
+      });
+    });
+
+    function checkDragDropCompletion(lastItem) {
+      const gameCard = lastItem.closest('.mini-game-card');
+      const gameId = parseInt(gameCard.id.replace('game', ''));
+
+      const totalItems = gameCard.querySelectorAll('.draggable-item').length;
+      const placedItems = gameCard.querySelectorAll('.drop-zone .draggable-item').length;
+
+      if (totalItems === placedItems) {
+        completeGame(gameId);
+      }
+    }
+
+    // --- Match ---
+    let selectedMatch = null;
+    function selectMatch(el) {
+      if (el.classList.contains('matched')) return;
+
+      if (!selectedMatch) {
+        selectedMatch = el;
+        el.classList.add('selected');
+      } else {
+        if (selectedMatch === el) {
+          selectedMatch.classList.remove('selected');
+          selectedMatch = null;
+          return;
+        }
+
+        if (selectedMatch.getAttribute('data-id') === el.getAttribute('data-id') &&
+          selectedMatch.parentElement !== el.parentElement) {
+          selectedMatch.classList.add('matched');
+          el.classList.add('matched');
+          selectedMatch.classList.remove('selected');
+          selectedMatch = null;
+
+          const gameCard = document.getElementById('game2');
+          if (gameCard.querySelectorAll('.match-item.matched').length === 6) {
+            completeGame(2);
+          }
+        } else {
+          selectedMatch.classList.remove('selected');
+          el.classList.add('selected');
+          setTimeout(() => el.classList.remove('selected'), 500);
+          selectedMatch = null;
+        }
+      }
+    }
+
+    // --- Find Bug ---
+    function checkBug(el, isCorrect) {
+      if (gamesState[3]) return;
+      if (isCorrect) {
+        el.classList.add('right');
+        completeGame(3);
+      } else {
+        el.classList.add('wrong');
+        setTimeout(() => el.classList.remove('wrong'), 500);
+      }
+    }
+
+    // --- Test ---
+    function checkAnswer(gameId, element, isCorrect) {
+      if (gamesState[gameId]) return;
+      const options = element.parentElement.querySelectorAll('.game-option');
+
+      if (isCorrect) {
+        element.classList.add('correct');
+        element.innerHTML += ' <i class="bi bi-check-lg"></i>';
+        options.forEach(opt => {
+          if (opt !== element) opt.style.opacity = '0.5';
+          opt.style.pointerEvents = 'none';
+        });
+        completeGame(gameId);
+      } else {
+        element.classList.add('wrong');
+        setTimeout(() => element.classList.remove('wrong'), 500);
+      }
+    }
+
+    // --- Общая логика ---
+    function completeGame(id) {
+      if (gamesState[id]) return;
+      gamesState[id] = true;
+      document.getElementById(`check${id}`).classList.remove('d-none');
+      document.getElementById(`game${id}`).classList.add('completed');
+      checkAllGames();
+    }
+
+    function checkAllGames() {
+      const allPassed = Object.values(gamesState).every(v => v === true);
+      const btn = document.getElementById('finishBtn');
+
+      if (allPassed) {
+        btn.disabled = false;
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-danger');
+        btn.innerHTML = 'Завершить лекцию <i class="bi bi-arrow-right ms-2"></i>';
+      }
+    }
+
+    function completeLecture() {
+      localStorage.setItem(`lecture_${lectureId}_passed`, 'true');
+      const victoryModal = new bootstrap.Modal(document.getElementById('victoryModal'));
+      victoryModal.show();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const isPassed = localStorage.getItem(`lecture_${lectureId}_passed`) === 'true';
+      if (isPassed) {
+        document.getElementById('finishBtn').disabled = false;
+        document.getElementById('finishBtn').classList.remove('btn-secondary');
+        document.getElementById('finishBtn').classList.add('btn-success');
+        document.getElementById('finishBtn').innerHTML = 'Лекция пройдена <i class="bi bi-check-lg ms-2"></i>';
+
+        for (let i = 1; i <= 5; i++) {
+          document.getElementById(`check${i}`).classList.remove('d-none');
+          document.getElementById(`game${i}`).classList.add('completed');
+          document.getElementById(`game${i}`).style.pointerEvents = 'none';
+          document.getElementById(`game${i}`).style.opacity = '0.8';
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
