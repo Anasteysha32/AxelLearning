@@ -10,184 +10,38 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="assets/axel.png">
     <style>
-        /* Стили для страницы лекции */
-        .lecture-content {
-            background: #fff;
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border-top: 6px solid var(--rust-orange);
-            line-height: 1.7;
-        }
-
-        .lecture-content h2 {
-            color: var(--deep-teal);
-            font-weight: 700;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--light-yellow);
-            padding-bottom: 0.5rem;
-        }
-
-        .lecture-content h3 {
-            color: var(--rust-orange);
-            font-weight: 600;
-            margin-top: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .lecture-content h4 {
-            color: var(--steel-blue);
-            font-weight: 600;
-            margin-top: 1.2rem;
-        }
-
-        .lecture-content p {
-            color: #333;
-            margin-bottom: 1rem;
-        }
-
-        .lecture-content ul,
-        .lecture-content ol {
-            margin-bottom: 1rem;
-            padding-left: 1.5rem;
-        }
-
-        .lecture-content li {
-            margin-bottom: 0.5rem;
-        }
-
-        .table-custom {
-            width: 100%;
-            margin: 1.5rem 0;
-            border-collapse: separate;
-            border-spacing: 0;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .table-custom th {
-            background-color: var(--deep-teal);
-            color: white;
-            font-weight: 600;
-            padding: 12px 15px;
-            text-align: left;
-        }
-
-        .table-custom td {
-            padding: 12px 15px;
-            border-bottom: 1px solid #eee;
-            background: #fff;
-        }
-
-        .table-custom tr:last-child td {
-            border-bottom: none;
-        }
-
-        .table-custom tr:nth-child(even) td {
-            background-color: #f9f9f9;
-        }
-
-        .term-highlight {
-            background-color: var(--light-yellow);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        .info-box {
-            background-color: #e7f1ff;
-            border-left: 4px solid var(--steel-blue);
-            padding: 15px 20px;
-            border-radius: 0 8px 8px 0;
-            margin: 1.5rem 0;
-        }
-
-        .warning-box {
-            background-color: #fff3cd;
-            border-left: 4px solid var(--rust-orange);
-            padding: 15px 20px;
-            border-radius: 0 8px 8px 0;
-            margin: 1.5rem 0;
-        }
+        /* ... (все стили из предыдущего ответа оставляем без изменений) ... */
+        .lecture-content { background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border-top: 6px solid var(--rust-orange); line-height: 1.7; }
+        .lecture-content h2 { color: var(--deep-teal); font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid var(--light-yellow); padding-bottom: 0.5rem; }
+        .lecture-content h3 { color: var(--rust-orange); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; }
+        .lecture-content h4 { color: var(--steel-blue); font-weight: 600; margin-top: 1.2rem; }
+        .lecture-content p { color: #333; margin-bottom: 1rem; }
+        .lecture-content ul, .lecture-content ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+        .lecture-content li { margin-bottom: 0.5rem; }
+        .table-custom { width: 100%; margin: 1.5rem 0; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+        .table-custom th { background-color: var(--deep-teal); color: white; font-weight: 600; padding: 12px 15px; text-align: left; }
+        .table-custom td { padding: 12px 15px; border-bottom: 1px solid #eee; background: #fff; }
+        .table-custom tr:last-child td { border-bottom: none; }
+        .table-custom tr:nth-child(even) td { background-color: #f9f9f9; }
+        .term-highlight { background-color: var(--light-yellow); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+        .info-box { background-color: #e7f1ff; border-left: 4px solid var(--steel-blue); padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .warning-box { background-color: #fff3cd; border-left: 4px solid var(--rust-orange); padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
 
         /* Стили для игр */
-        .mini-game-card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            border-left: 4px solid var(--steel-blue);
-            transition: all 0.3s;
-        }
+        .mini-game-card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); border-left: 4px solid var(--steel-blue); transition: all 0.3s; }
+        .mini-game-card.completed { border-left-color: var(--sage-green); background-color: #f0fdf4; }
+        .game-option { cursor: pointer; padding: 10px 15px; border: 2px solid #e9ecef; border-radius: 8px; margin-bottom: 8px; transition: all 0.2s; }
+        .game-option:hover { border-color: var(--steel-blue); background-color: #f8f9fa; }
+        .game-option.correct { border-color: var(--sage-green); background-color: #d1e7dd; }
+        .game-option.wrong { border-color: var(--rust-orange); background-color: #f8d7da; }
 
-        .mini-game-card.completed {
-            border-left-color: var(--sage-green);
-            background-color: #f0fdf4;
-        }
+        .victory-modal .modal-content { border-radius: 20px; border: none; text-align: center; padding: 20px; }
+        .victory-icon { font-size: 4rem; color: var(--rust-orange); animation: bounceIn 1s; }
+        @keyframes bounceIn { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
-        .game-option {
-            cursor: pointer;
-            padding: 10px 15px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            transition: all 0.2s;
-        }
-
-        .game-option:hover {
-            border-color: var(--steel-blue);
-            background-color: #f8f9fa;
-        }
-
-        .game-option.correct {
-            border-color: var(--sage-green);
-            background-color: #d1e7dd;
-        }
-
-        .game-option.wrong {
-            border-color: var(--rust-orange);
-            background-color: #f8d7da;
-        }
-
-        /* Модальное окно победы */
-        .victory-modal .modal-content {
-            border-radius: 20px;
-            border: none;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .victory-icon {
-            font-size: 4rem;
-            color: var(--rust-orange);
-            animation: bounceIn 1s;
-        }
-
-        @keyframes bounceIn {
-            0% {
-                transform: scale(0);
-            }
-
-            50% {
-                transform: scale(1.2);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        /* Стили для новых мини-игр */
-        .game-zone {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-        }
-
+        /* Стили для Drag & Drop (общие) */
+        .game-zone { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px; }
+        
         .draggable-item {
             cursor: grab;
             padding: 10px 15px;
@@ -197,12 +51,26 @@
             font-weight: 600;
             text-align: center;
             user-select: none;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 8px;
+            touch-action: none; /* Важно для мобильных! Отключает скролл при касании */
+        }
+        .draggable-item:active { cursor: grabbing; }
+        
+        /* Визуальное выделение при перетаскивании */
+        .draggable-item.dragging {
+            opacity: 0.6;
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
         }
 
-        .draggable-item:active {
-            cursor: grabbing;
-            transform: scale(0.95);
+        /* Визуальное выделение при клике (для мобильных) */
+        .draggable-item.selected-drag {
+            border-color: var(--deep-teal) !important;
+            background-color: #fff3cd !important;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
         .drop-zone {
@@ -216,196 +84,40 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-        }
-
-        .drop-zone h6 {
-            text-align: center;
-            color: #6c757d;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-        }
-
-        .drop-zone.drag-over {
-            background: #e7f1ff;
-            border-color: var(--steel-blue);
-        }
-
-        .drop-zone.correct-zone {
-            border-color: var(--sage-green);
-            background: #d1e7dd;
-        }
-
-        /* Игра на соединение пар */
-        .match-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .match-column {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .match-item {
-            cursor: pointer;
-            padding: 12px;
-            background: #fff;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            transition: all 0.2s;
-            text-align: center;
-        }
-
-        .match-item:hover {
-            border-color: var(--steel-blue);
-        }
-
-        .match-item.selected {
-            border-color: var(--rust-orange);
-            background: var(--light-yellow);
-        }
-
-        .match-item.matched {
-            border-color: var(--sage-green);
-            background: #d1e7dd;
-            pointer-events: none;
-            opacity: 0.7;
-        }
-
-        /* Игра Правда/Ложь */
-        .tf-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .tf-btn {
-            flex: 1;
-            padding: 10px;
-            border: 2px solid #dee2e6;
-            border-radius: 8px;
-            background: #fff;
-            cursor: pointer;
-            font-weight: bold;
             transition: all 0.2s;
         }
+        .drop-zone h6 { text-align: center; color: #6c757d; margin-bottom: 10px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .drop-zone.drag-over { background: #e7f1ff; border-color: var(--steel-blue); }
+        
+        /* Match */
+        .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .match-column { display: flex; flex-direction: column; gap: 10px; }
+        .match-item { cursor: pointer; padding: 12px; background: #fff; border: 2px solid #e9ecef; border-radius: 8px; transition: all 0.2s; text-align: center; }
+        .match-item:hover { border-color: var(--steel-blue); }
+        .match-item.selected { border-color: var(--rust-orange); background: var(--light-yellow); }
+        .match-item.matched { border-color: var(--sage-green); background: #d1e7dd; pointer-events: none; opacity: 0.7; }
 
-        .tf-btn:hover {
-            background: #f8f9fa;
-        }
+        /* True/False */
+        .tf-buttons { display: flex; gap: 10px; margin-top: 10px; }
+        .tf-btn { flex: 1; padding: 10px; border: 2px solid #dee2e6; border-radius: 8px; background: #fff; cursor: pointer; font-weight: bold; transition: all 0.2s; }
+        .tf-btn:hover { background: #f8f9fa; }
+        .tf-btn.correct { background: var(--sage-green); color: white; border-color: var(--sage-green); }
+        .tf-btn.wrong { background: var(--rust-orange); color: white; border-color: var(--rust-orange); }
 
-        .tf-btn.correct {
-            background: var(--sage-green);
-            color: white;
-            border-color: var(--sage-green);
-        }
+        /* Order */
+        .order-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .order-item { padding: 12px; background: #fff; border: 2px solid #e9ecef; border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center; }
+        .order-item:hover { border-color: var(--steel-blue); }
+        .order-item .num-badge { background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .order-item.placed { background: #f0fdf4; border-color: var(--sage-green); }
 
-        .tf-btn.wrong {
-            background: var(--rust-orange);
-            color: white;
-            border-color: var(--rust-orange);
-        }
-
-        /* Игра Сборка схемы */
-        .order-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .order-item {
-            padding: 12px;
-            background: #fff;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .order-item:hover {
-            border-color: var(--steel-blue);
-        }
-
-        .order-item .num-badge {
-            background: #e9ecef;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .order-item.placed {
-            background: #f0fdf4;
-            border-color: var(--sage-green);
-        }
-
-        /* Игра Найди ошибку */
-        .bus-diagram {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #dee2e6;
-        }
-
-        .bus-line {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px;
-            background: white;
-            border: 2px solid #dee2e6;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .bus-line:hover {
-            border-color: var(--steel-blue);
-        }
-
-        .bus-line.wrong {
-            border-color: var(--rust-orange);
-            background: #f8d7da;
-            animation: shake 0.5s;
-        }
-
-        .bus-line.right {
-            border-color: var(--sage-green);
-            background: #d1e7dd;
-        }
-
-        @keyframes shake {
-            0% {
-                transform: translateX(0);
-            }
-
-            25% {
-                transform: translateX(-5px);
-            }
-
-            50% {
-                transform: translateX(5px);
-            }
-
-            75% {
-                transform: translateX(-5px);
-            }
-
-            100% {
-                transform: translateX(0);
-            }
-        }
+        /* Find Bug */
+        .bus-diagram { display: flex; flex-direction: column; gap: 10px; background: #f8f9fa; padding: 20px; border-radius: 12px; border: 1px solid #dee2e6; }
+        .bus-line { display: flex; align-items: center; gap: 10px; padding: 10px; background: white; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .bus-line:hover { border-color: var(--steel-blue); }
+        .bus-line.wrong { border-color: var(--rust-orange); background: #f8d7da; animation: shake 0.5s; }
+        .bus-line.right { border-color: var(--sage-green); background: #d1e7dd; }
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
     </style>
 </head>
 
@@ -415,13 +127,12 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark-custom py-3 mb-4">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center fw-bold" href="#" style="color: var(--light-yellow);">
-          <!-- Прозрачный контейнер для логотипа -->
-          <div class="d-flex align-items-center justify-content-center me-2 overflow-hidden"
-            style="width: 38px; height: 38px;">
-            <img src="assets/axel.png" alt="Логотип" style="width: 100%; height: 100%; object-fit: contain;">
-          </div>
-          Учимся с Акселем
-        </a>
+                <div class="d-flex align-items-center justify-content-center me-2 overflow-hidden"
+                    style="width: 38px; height: 38px;">
+                    <img src="assets/axel.png" alt="Логотип" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                Учимся с Акселем
+            </a>
             <div class="ms-auto">
                 <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill">
                     <i class="bi bi-arrow-left me-1"></i> К списку лекций
@@ -448,10 +159,10 @@
                         фундаментальные принципы устройства и функционирования компьютерных систем – от архитектуры фон
                         Неймана до организации памяти и обмена данными.</p>
 
-                    <!-- Картинка 1: Вводная -->
+                    <!-- Картинка 1 -->
                     <div class="text-center my-4">
-                        <img src="assets/лекция1.1.webp"
-                            alt="Рабочее место программиста" class="img-fluid rounded-4 shadow-sm"
+                        <img src="assets/лекция1.1.webp" alt="Рабочее место программиста"
+                            class="img-fluid rounded-4 shadow-sm"
                             style="width: 100%; height: 450px; object-fit: contain;">
                         <p class="text-muted small mt-2">Правильная организация рабочего места – залог здоровья.</p>
                     </div>
@@ -479,7 +190,7 @@
                         <li>Рабочий стол и кресло должны обеспечивать поддержку спины и удобное положение рук.</li>
                     </ul>
 
-                    <!-- Картинка 2: Эргономика -->
+                    <!-- Картинка 2 -->
                     <div class="row align-items-center my-4">
                         <div class="col-md-6">
                             <img src="assets/лекция1.2.jpg" alt="Эргономика рабочего места"
@@ -543,7 +254,7 @@
                             момент времени.</li>
                     </ol>
 
-                    <!-- Картинка 3: Схема фон Неймана -->
+                    <!-- Картинка 3 -->
                     <div class="text-center my-4 p-4 bg-white rounded-4 border">
                         <h5 class="fw-bold text-secondary mb-3">Схема архитектуры фон Неймана</h5>
                         <img src="assets/лекция1.3.webp" alt="Схема фон Неймана" class="img-fluid"
@@ -628,7 +339,7 @@
                     <h3>2.5. Оперативная, постоянная и долговременная память</h3>
                     <p>Память компьютера образует иерархию, различающуюся по скорости, объёму и энергозависимости.</p>
 
-                    <!-- Картинка 4: Память -->
+                    <!-- Картинка 4 -->
                     <div class="row text-center my-4">
                         <div class="col-6">
                             <img src="assets/лекция1.4.webp" alt="Оперативная память"
@@ -719,10 +430,9 @@
                         </table>
                     </div>
 
-                    <!-- Картинка 5: Материнская плата (Шины) -->
+                    <!-- Картинка 5 -->
                     <div class="text-center my-4">
-                        <img src="assets/лекция1.6.jpg"
-                            alt="Материнская плата" class="img-fluid rounded-4 shadow-sm"
+                        <img src="assets/лекция1.6.jpg" alt="Материнская плата" class="img-fluid rounded-4 shadow-sm"
                             style="width: 100%; height: 550px; object-fit: contain;">
                         <p class="text-muted small mt-2">Медные дорожки на плате – это и есть физические шины передачи
                             данных.</p>
@@ -795,26 +505,23 @@
                 </div>
 
                 <!-- Блок с играми -->
-                <h4 class="fw-bold mb-4" style="color: var(--deep-teal);">Сделай несколько заданий для закрепления материала:
-                </h4>
+                <h4 class="fw-bold mb-4" style="color: var(--deep-teal);">Сделай несколько заданий для закрепления
+                    материала:</h4>
 
                 <div id="gamesContainer">
 
-                    <!-- Игра 1: Сортировка (Drag & Drop) -->
+                    <!-- Игра 1: Сортировка (Drag & Drop / Touch & Click) -->
                     <div class="mini-game-card" id="game1">
                         <div class="d-flex justify-content-between">
                             <h5 class="fw-bold mb-3">Задание 1: Распредели правила</h5>
                             <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check1"></i>
                         </div>
-                        <p>Перетащите карточки в правильные категории (Организация труда или Электробезопасность).</p>
+                        <p>Перетащите карточки в нужную категорию (или нажмите на карточку, а затем на зону).</p>
 
-                        <div class="game-zone mb-3">
-                            <div class="draggable-item" draggable="true" data-type="org" id="item1">Монитор на 50-70 см
-                            </div>
-                            <div class="draggable-item" draggable="true" data-type="elec" id="item2">Заземление корпуса
-                            </div>
-                            <div class="draggable-item" draggable="true" data-type="org" id="item3">Перерыв каждые 45
-                                мин</div>
+                        <div class="game-zone mb-3" id="sourceZone1">
+                            <div class="draggable-item" draggable="true" data-type="org" id="item1">Монитор на 50-70 см</div>
+                            <div class="draggable-item" draggable="true" data-type="elec" id="item2">Заземление корпуса</div>
+                            <div class="draggable-item" draggable="true" data-type="org" id="item3">Перерыв каждые 45 мин</div>
                             <div class="draggable-item" draggable="true" data-type="elec" id="item4">Сухие руки</div>
                         </div>
 
@@ -834,8 +541,7 @@
                             <h5 class="fw-bold mb-3">Задание 2: Найди пару</h5>
                             <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check2"></i>
                         </div>
-                        <p>Соедините архитектуру с её ключевой особенностью. Нажмите на левый, затем на правый элемент.
-                        </p>
+                        <p>Соедините архитектуру с её ключевой особенностью. Нажмите на левый, затем на правый элемент.</p>
 
                         <div class="match-container">
                             <div class="match-column">
@@ -843,8 +549,7 @@
                                 <div class="match-item" data-id="harv" onclick="selectMatch(this)">Гарвардская</div>
                             </div>
                             <div class="match-column">
-                                <div class="match-item" data-id="harv" onclick="selectMatch(this)">Раздельная память
-                                </div>
+                                <div class="match-item" data-id="harv" onclick="selectMatch(this)">Раздельная память</div>
                                 <div class="match-item" data-id="von" onclick="selectMatch(this)">Общая память</div>
                             </div>
                         </div>
@@ -872,14 +577,10 @@
                         <p>Расставьте этапы выполнения команды в правильном порядке (нажимайте по порядку).</p>
 
                         <div class="order-list" id="orderList">
-                            <div class="order-item" onclick="placeOrder(this, 3)">Запись результата <span
-                                    class="num-badge">?</span></div>
-                            <div class="order-item" onclick="placeOrder(this, 1)">Выборка (Fetch) <span
-                                    class="num-badge">?</span></div>
-                            <div class="order-item" onclick="placeOrder(this, 4)">Обновление счётчика <span
-                                    class="num-badge">?</span></div>
-                            <div class="order-item" onclick="placeOrder(this, 2)">Декодирование (Decode) <span
-                                    class="num-badge">?</span></div>
+                            <div class="order-item" onclick="placeOrder(this, 3)">Запись результата <span class="num-badge">?</span></div>
+                            <div class="order-item" onclick="placeOrder(this, 1)">Выборка (Fetch) <span class="num-badge">?</span></div>
+                            <div class="order-item" onclick="placeOrder(this, 4)">Обновление счётчика <span class="num-badge">?</span></div>
+                            <div class="order-item" onclick="placeOrder(this, 2)">Декодирование (Decode) <span class="num-badge">?</span></div>
                         </div>
                     </div>
 
@@ -889,8 +590,7 @@
                             <h5 class="fw-bold mb-3">Задание 5: Найди ошибку</h5>
                             <i class="bi bi-check-circle-fill text-success fs-4 d-none" id="check5"></i>
                         </div>
-                        <p>Перед вами схема шин. Нажмите на строку, где <strong>неправильно</strong> указано назначение
-                            шины.</p>
+                        <p>Перед вами схема шин. Нажмите на строку, где <strong>неправильно</strong> указано назначение шины.</p>
 
                         <div class="bus-diagram">
                             <div class="bus-line" onclick="checkBus(this, false)">
@@ -944,58 +644,197 @@
 
         let gamesState = { 1: false, 2: false, 3: false, 4: false, 5: false };
 
-        // --- Игра 1: Drag & Drop ---
-        const draggables = document.querySelectorAll('.draggable-item');
-        const dropZones = document.querySelectorAll('.drop-zone');
+        // =========================================================
+        // УНИВЕРСАЛЬНАЯ ЛОГИКА DRAG & DROP (МЫШЬ + ПАЛЕЦ)
+        // =========================================================
 
-        draggables.forEach(draggable => {
-            draggable.addEventListener('dragstart', () => {
-                draggable.classList.add('dragging');
-            });
-            draggable.addEventListener('dragend', () => {
-                draggable.classList.remove('dragging');
-            });
-        });
+        let draggedItem = null;
+        let ghostElement = null;
+        let offsetX = 0, offsetY = 0;
+        let currentSelectedForClick = null; // Для клик-клик на телефоне
 
-        dropZones.forEach(zone => {
-            zone.addEventListener('dragover', e => {
+        // Инициализация перетаскивания для всех карточек
+        document.querySelectorAll('.draggable-item').forEach(item => {
+            // --- Для ПК (Мышь) ---
+            item.addEventListener('dragstart', function(e) {
+                if (this.getAttribute('draggable') === 'false') {
+                    e.preventDefault();
+                    return;
+                }
+                draggedItem = this;
+                this.classList.add('dragging');
+                // Устанавливаем данные для Firefox
+                e.dataTransfer.setData('text/plain', this.id);
+                e.dataTransfer.effectAllowed = 'move';
+            });
+
+            item.addEventListener('dragend', function() {
+                this.classList.remove('dragging');
+                draggedItem = null;
+            });
+
+            // --- Для Мобильных (Палец) ---
+            item.addEventListener('touchstart', function(e) {
+                if (this.getAttribute('draggable') === 'false') return;
+                
+                // Отключаем скролл страницы при касании карточки
+                e.preventDefault(); 
+
+                draggedItem = this;
+                this.classList.add('dragging');
+
+                // Создаем "призрак" для визуального перемещения
+                const touch = e.touches[0];
+                const rect = this.getBoundingClientRect();
+                
+                ghostElement = this.cloneNode(true);
+                ghostElement.style.position = 'fixed';
+                ghostElement.style.left = rect.left + 'px';
+                ghostElement.style.top = rect.top + 'px';
+                ghostElement.style.width = rect.width + 'px';
+                ghostElement.style.height = rect.height + 'px';
+                ghostElement.style.zIndex = '10000';
+                ghostElement.style.pointerEvents = 'none';
+                ghostElement.style.opacity = '0.8';
+                ghostElement.style.transform = 'scale(1.05)';
+                ghostElement.style.boxShadow = '0 10px 20px rgba(0,0,0,0.3)';
+                document.body.appendChild(ghostElement);
+
+                offsetX = touch.clientX - rect.left;
+                offsetY = touch.clientY - rect.top;
+            }, { passive: false });
+
+            item.addEventListener('touchmove', function(e) {
+                if (!ghostElement) return;
                 e.preventDefault();
-                zone.classList.add('drag-over');
-            });
-            zone.addEventListener('dragleave', () => {
-                zone.classList.remove('drag-over');
-            });
-            zone.addEventListener('drop', e => {
-                e.preventDefault();
-                zone.classList.remove('drag-over');
-                const dragging = document.querySelector('.dragging');
-                if (dragging) {
-                    // Проверка правильности
-                    const itemType = dragging.getAttribute('data-type');
-                    const zoneAccept = zone.getAttribute('data-accept');
 
-                    if (itemType === zoneAccept) {
-                        zone.appendChild(dragging);
-                        dragging.setAttribute('draggable', 'false');
-                        dragging.style.cursor = 'default';
-                        dragging.style.backgroundColor = '#d1e7dd';
-                        dragging.style.borderColor = '#98B89A';
+                const touch = e.touches[0];
+                ghostElement.style.left = (touch.clientX - offsetX) + 'px';
+                ghostElement.style.top = (touch.clientY - offsetY) + 'px';
 
-                        // Проверяем, все ли распределены
-                        const totalItems = document.querySelectorAll('.draggable-item').length;
-                        const placedItems = document.querySelectorAll('.drop-zone .draggable-item').length;
+                // Подсвечиваем зону под пальцем
+                const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                const dropZone = elemBelow ? elemBelow.closest('.drop-zone') : null;
+                
+                document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+                if (dropZone) dropZone.classList.add('drag-over');
 
-                        if (totalItems === placedItems) {
-                            completeGame(1);
-                        }
-                    } else {
-                        // Возврат на место
-                        document.querySelector('.game-zone.mb-3').appendChild(dragging);
-                        dragging.style.backgroundColor = '';
-                    }
+            }, { passive: false });
+
+            item.addEventListener('touchend', function(e) {
+                if (!ghostElement) return;
+                
+                // Удаляем призрак
+                ghostElement.remove();
+                ghostElement = null;
+                
+                const touch = e.changedTouches[0];
+                const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                const dropZone = elemBelow ? elemBelow.closest('.drop-zone') : null;
+
+                document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+                this.classList.remove('dragging');
+
+                if (dropZone) {
+                    handleDrop(dropZone, this);
+                }
+                
+                draggedItem = null;
+            }, { passive: false });
+
+            // --- Клик-Клик (Альтернатива для телефона) ---
+            item.addEventListener('click', function(e) {
+                if (this.getAttribute('draggable') === 'false') return;
+                
+                // Если мы только что перетащили, не срабатывает клик
+                if (ghostElement) return; 
+
+                if (currentSelectedForClick === this) {
+                    this.classList.remove('selected-drag');
+                    currentSelectedForClick = null;
+                } else {
+                    document.querySelectorAll('.draggable-item').forEach(i => i.classList.remove('selected-drag'));
+                    this.classList.add('selected-drag');
+                    currentSelectedForClick = this;
                 }
             });
         });
+
+        // Обработка Drop для ПК
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+
+            zone.addEventListener('dragleave', function() {
+                this.classList.remove('drag-over');
+            });
+
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                if (draggedItem) {
+                    handleDrop(this, draggedItem);
+                }
+            });
+
+            // Клик по зоне (для мобильных)
+            zone.addEventListener('click', function() {
+                if (currentSelectedForClick) {
+                    handleDrop(this, currentSelectedForClick);
+                    currentSelectedForClick.classList.remove('selected-drag');
+                    currentSelectedForClick = null;
+                }
+            });
+        });
+
+        // Общая функция обработки перемещения
+        function handleDrop(zone, item) {
+            const itemType = item.getAttribute('data-type');
+            const zoneAccept = zone.getAttribute('data-accept');
+
+            if (itemType === zoneAccept) {
+                // Правильно!
+                zone.appendChild(item);
+                item.setAttribute('draggable', 'false');
+                item.style.cursor = 'default';
+                item.style.backgroundColor = '#d1e7dd';
+                item.style.borderColor = '#98B89A';
+                item.classList.remove('selected-drag');
+                item.classList.remove('dragging');
+                
+                // Убираем touch-action, чтобы можно было скроллить дальше
+                item.style.touchAction = 'auto';
+
+                checkDragDropCompletion(item);
+            } else {
+                // Неправильно!
+                zone.style.borderColor = '#C85D3D';
+                zone.style.backgroundColor = '#f8d7da';
+                setTimeout(() => {
+                    zone.style.borderColor = '';
+                    zone.style.backgroundColor = '';
+                }, 500);
+            }
+        }
+
+        // Проверка завершения игры
+        function checkDragDropCompletion(lastItem) {
+            const gameCard = lastItem.closest('.mini-game-card');
+            const gameId = parseInt(gameCard.id.replace('game', ''));
+
+            const totalItems = gameCard.querySelectorAll('.draggable-item').length;
+            const placedItems = gameCard.querySelectorAll('.drop-zone .draggable-item').length;
+
+            if (totalItems === placedItems) {
+                completeGame(gameId);
+            }
+        }
+
+        // =========================================================
+        // ОСТАЛЬНЫЕ ИГРЫ (MATCH, TF, ORDER, BUG)
+        // =========================================================
 
         // --- Игра 2: Match ---
         let selectedMatch = null;
@@ -1012,7 +851,6 @@
                     return;
                 }
 
-                // Проверка пары
                 if (selectedMatch.getAttribute('data-id') === el.getAttribute('data-id') &&
                     selectedMatch.parentElement !== el.parentElement) {
                     selectedMatch.classList.add('matched');
@@ -1020,7 +858,6 @@
                     selectedMatch.classList.remove('selected');
                     selectedMatch = null;
 
-                    // Проверка завершения
                     if (document.querySelectorAll('.match-item.matched').length === 4) {
                         completeGame(2);
                     }
@@ -1038,7 +875,7 @@
             if (gamesState[3]) return;
             const question = document.getElementById('tf-question');
 
-            if (answer === false) { // Правильный ответ - Ложь
+            if (answer === false) {
                 document.querySelectorAll('.tf-btn')[0].classList.add('correct');
                 question.innerHTML = "ОЗУ (RAM) сохраняет данные после выключения компьютера. <br><strong class='text-success'>Верно! ОЗУ энергозависима.</strong>";
                 completeGame(3);
@@ -1081,7 +918,10 @@
             }
         }
 
-        // --- Общая логика ---
+        // =========================================================
+        // ОБЩАЯ ЛОГИКА
+        // =========================================================
+
         function completeGame(id) {
             if (gamesState[id]) return;
             gamesState[id] = true;
@@ -1119,7 +959,6 @@
                 for (let i = 1; i <= 5; i++) {
                     document.getElementById(`check${i}`).classList.remove('d-none');
                     document.getElementById(`game${i}`).classList.add('completed');
-                    // Блокируем взаимодействие
                     document.getElementById(`game${i}`).style.pointerEvents = 'none';
                     document.getElementById(`game${i}`).style.opacity = '0.8';
                 }
